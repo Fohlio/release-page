@@ -1,0 +1,29 @@
+# Category definitions — drives the filter bar, card tag colors, and icons.
+#
+# To add a new category:
+#   1. Add an entry below with a unique key (lowercase, no spaces).
+#   2. Set label, filter_color, tag_class (CSS class), icon, icon_bg.
+#   3. Optionally add a matching .tag-<key> CSS rule in _layouts/default.html.
+#
+# Existing CSS tag classes available: tag-feat, tag-improve, tag-fix, tag-api, tag-mobile.
+
+procurement:
+  label: Procurement
+  filter_color: "#4FA832"
+  tag_class: tag-feat
+  icon: "✦"
+  icon_bg: "rgba(79,168,50,0.1)"
+
+specifications:
+  label: Specifications
+  filter_color: "#2E7DB5"
+  tag_class: tag-improve
+  icon: "◇"
+  icon_bg: "rgba(46,125,181,0.1)"
+
+management:
+  label: Management
+  filter_color: "#A85C28"
+  tag_class: tag-fix
+  icon: "◎"
+  icon_bg: "rgba(168,92,40,0.1)"
