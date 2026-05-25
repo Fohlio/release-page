@@ -1,0 +1,69 @@
+---
+layout: default
+title: "Fohlio — Release Notes"
+description: "Every update, fix, and improvement — documented as we ship it."
+---
+
+{% comment %}
+  Sort releases by `order` field, highest first (newest = highest number).
+{% endcomment %}
+{% assign sorted_releases = site.releases | sort: "order" | reverse %}
+
+<section class="hero">
+  <div class="hero-eyebrow fade-in"><span class="dot"></span>Always shipping</div>
+  <h1 class="fade-in delay-1">What's new in<br><em>Fohlio.</em></h1>
+  <p class="fade-in delay-2">Every update, fix, and improvement — documented as we ship it. Filter by type or scroll through the full history.</p>
+</section>
+
+<div class="filter-section fade-in delay-3">
+  <div class="filter-bar">
+    <span class="filter-label">Filter by</span>
+    <button class="filter-btn active" data-filter="all">
+      All releases <span class="filter-count" id="count-all">0</span>
+    </button>
+    {% for cat in site.data.categories %}
+      {% assign key = cat[0] %}
+      {% assign meta = cat[1] %}
+      <button class="filter-btn" data-filter="{{ key }}">
+        <span class="tag-dot" style="background:{{ meta.filter_color }}"></span>
+        {{ meta.label }}
+        <span class="filter-count" id="count-{{ key }}">0</span>
+      </button>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="releases fade-in delay-4" id="releases-container">
+  {% for release in sorted_releases %}
+    <div class="version-group" id="group-{{ release.version | slugify }}">
+      <div class="version-sidebar">
+        <div class="version-number">v{{ release.version }}</div>
+        <div class="version-date">{{ release.date }}</div>
+        <div class="version-summary">{{ release.summary }}</div>
+      </div>
+      <div class="cards-col">
+        {% for item in release.items %}
+          {% assign meta = site.data.categories[item.category] %}
+          <div class="release-card" data-tag="{{ item.category }}">
+            <div class="card-icon" style="background:{{ meta.icon_bg }}">{{ meta.icon }}</div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-title">{{ item.title }}</span>
+                <span class="tag {{ meta.tag_class }}">{{ meta.label }}</span>
+              </div>
+              <p class="card-desc">{{ item.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% unless forloop.last %}
+      <div class="version-divider"><hr/></div>
+    {% endunless %}
+  {% endfor %}
+</div>
+
+<div class="empty-state" id="empty-state">
+  No releases match this filter yet.
+</div>

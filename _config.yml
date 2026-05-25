@@ -1,0 +1,26 @@
+title: "Fohlio — Release Notes"
+description: "Every update, fix, and improvement — documented as we ship it."
+url: ""
+baseurl: ""
+
+# Releases are stored as one Markdown file per version in _releases/.
+# Each file has frontmatter (version, date, summary, items) — no body needed.
+collections:
+  releases:
+    output: false
+
+# Disable default Jekyll behaviors we don't want.
+exclude:
+  - README.md
+  - RELEASE_TEMPLATE.md
+  - Gemfile
+  - Gemfile.lock
+  - .context
+  - vendor
+  - node_modules
+
+# Plugins (whitelisted for GitHub Pages safe mode).
+plugins: []
+
+# Pretty URLs.
+permalink: /:path/

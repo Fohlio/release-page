@@ -1,0 +1,17 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+Gemfile.lock
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Conductor
+.context/

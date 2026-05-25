@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #FFFFFF;
+    --bg2:      #F7F9F6;
+    --bg3:      #F0F4EE;
+    --bg4:      #E8EDE5;
+    --green:    #3D8F25;
+    --green-lt: #3D8F25;
+    --green-dim:#EBF5E6;
+    --border:   rgba(0,0,0,0.08);
+    --border2:  rgba(0,0,0,0.14);
+    --text:     #111411;
+    --text2:    #5A6056;
+    --text3:    #9BA698;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.015;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-hex { width: 30px; height: 30px; }
+  .logo-name { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
+
+  .header-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+  }
+
+  .hero {
+    padding: 80px 40px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-dim);
+    border: 1px solid rgba(61,143,37,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--green-lt);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow span.dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--green); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .filter-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 48px;
+    position: relative; z-index: 1;
+  }
+
+  .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .filter-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--border2); color: var(--text); background: var(--bg4); }
+  .filter-btn.active {
+    background: var(--green-dim);
+    border-color: rgba(79,168,50,0.35);
+    color: var(--green-lt);
+  }
+  .filter-btn .tag-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .filter-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--bg4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--text3);
+  }
+
+  .releases {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+    position: relative; z-index: 1;
+  }
+
+  .version-group {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 48px;
+    margin-bottom: 72px;
+    transition: opacity 0.2s ease;
+  }
+  .version-group.hidden { display: none; }
+
+  .version-sidebar { padding-top: 6px; }
+
+  .version-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .version-date { font-size: 12px; color: var(--text3); margin-bottom: 12px; }
+  .version-summary { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+  .cards-col { display: flex; flex-direction: column; gap: 12px; }
+
+  .release-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .release-card:hover { border-color: var(--border2); background: var(--bg3); }
+  .release-card.hidden { display: none; }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+
+  .card-top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .card-title { font-size: 15px; font-weight: 500; color: var(--text); }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .tag-feat    { background: rgba(79,168,50,0.12);  color: #7DC857; }
+  .tag-improve { background: rgba(46,125,181,0.12); color: #5AADDE; }
+  .tag-fix     { background: rgba(168,92,40,0.12);  color: #D4845A; }
+  .tag-api     { background: rgba(122,63,171,0.12); color: #B07AD4; }
+  .tag-mobile  { background: rgba(46,140,122,0.12); color: #4DC4AC; }
+
+  .card-desc { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+  .version-divider {
+    max-width: 1100px;
+    margin: 0 auto 72px;
+    padding: 0 40px;
+    position: relative; z-index: 1;
+  }
+  .version-divider hr { border: none; border-top: 1px solid var(--border); }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--text3);
+    font-size: 14px;
+    position: relative; z-index: 1;
+  }
+  .empty-state.visible { display: block; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  footer .footer-left { font-size: 12px; color: var(--text3); }
+  footer .footer-right { display: flex; gap: 24px; }
+  footer a {
+    font-size: 12px; color: var(--text3);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  footer a:hover { color: var(--green-lt); }
+
+  @media (max-width: 680px) {
+    .version-group { grid-template-columns: 1fr; gap: 16px; }
+    .version-sidebar { padding-top: 0; }
+    header { padding: 0 20px; }
+    .hero, .filter-section, .releases { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(12px); animation: fadeUp 0.5s ease forwards; }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">
+    <svg class="logo-hex" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,4 93,27.5 93,72.5 50,96 7,72.5 7,27.5" fill="#4FA832"/>
+      <polygon points="30,28 50,18 70,28 70,48 50,58 30,48" fill="#2d7a18"/>
+      <polygon points="30,52 50,62 70,52 70,72 50,82 30,72" fill="#2d7a18"/>
+    </svg>
+    <span class="logo-name">FOHLIO</span>
+  </a>
+  <span class="header-badge">changelog</span>
+</header>
+
+{{ content }}
+
+<footer>
+  <span class="footer-left">© {{ 'now' | date: '%Y' }} Fohlio Inc.</span>
+  <div class="footer-right">
+    <a href="https://fohlio.com/docs">Docs</a>
+    <a href="https://fohlio.com/api">API</a>
+    <a href="https://fohlio.com/support">Support</a>
+    <a href="https://fohlio.com">fohlio.com</a>
+  </div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.release-card');
+  const groups = document.querySelectorAll('.version-group');
+  const dividers = document.querySelectorAll('.version-divider');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const emptyState = document.getElementById('empty-state');
+
+  const counts = { all: cards.length };
+  cards.forEach(c => {
+    const tag = c.dataset.tag;
+    counts[tag] = (counts[tag] || 0) + 1;
+  });
+  Object.keys(counts).forEach(k => {
+    const el = document.getElementById('count-' + k);
+    if (el) el.textContent = counts[k];
+  });
+
+  function applyFilter(filter) {
+    let anyVisible = false;
+
+    groups.forEach(group => {
+      const groupCards = group.querySelectorAll('.release-card');
+      let groupHasVisible = false;
+      groupCards.forEach(card => {
+        const matches = filter === 'all' || card.dataset.tag === filter;
+        card.classList.toggle('hidden', !matches);
+        if (matches) groupHasVisible = true;
+      });
+      group.classList.toggle('hidden', !groupHasVisible);
+      if (groupHasVisible) anyVisible = true;
+    });
+
+    dividers.forEach((div, i) => {
+      const prevGroup = groups[i];
+      const nextGroup = groups[i + 1];
+      const prevHidden = prevGroup && prevGroup.classList.contains('hidden');
+      const nextHidden = nextGroup && nextGroup.classList.contains('hidden');
+      div.style.display = (prevHidden || nextHidden) ? 'none' : '';
+    });
+
+    if (emptyState) emptyState.classList.toggle('visible', !anyVisible);
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  applyFilter('all');
+</script>
+</body>
+</html>
